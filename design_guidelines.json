@@ -1,0 +1,115 @@
+{
+  "identity": {
+    "name": "Phyzique Pro GYM",
+    "aesthetic": "Dark Cinematic",
+    "emotional_tone": "Aggressive, Elite, High-Energy, Raw",
+    "target_audience": "Fitness enthusiasts, athletes, bodybuilders"
+  },
+  "typography": {
+    "font_family_heading": "Barlow Condensed, sans-serif",
+    "font_family_body": "Manrope, sans-serif",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Manrope:wght@300;400;600&display=swap",
+    "scaling": {
+      "h1": "text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none",
+      "h2": "text-4xl md:text-6xl font-bold uppercase tracking-tight",
+      "h3": "text-2xl md:text-3xl font-semibold uppercase tracking-wide",
+      "body": "text-base md:text-lg font-normal leading-relaxed text-gray-400"
+    }
+  },
+  "colors": {
+    "theme": "dark",
+    "palette": {
+      "background": "#050505",
+      "foreground": "#FFFFFF",
+      "primary": "#00F0FF",
+      "secondary": "#2563EB",
+      "accent": "#FF3B30",
+      "surface": "#0A0A0A",
+      "surface_highlight": "#151515",
+      "border": "#222222",
+      "muted": "#525252"
+    },
+    "utility_classes": {
+      "bg_main": "bg-[#050505]",
+      "text_main": "text-white",
+      "text_muted": "text-gray-400",
+      "text_primary": "text-[#00F0FF]",
+      "border_subtle": "border-white/10",
+      "gradient_hero": "bg-gradient-to-b from-transparent via-[#050505]/80 to-[#050505]"
+    }
+  },
+  "layout_strategy": {
+    "container": "container mx-auto px-4 md:px-8 max-w-7xl",
+    "section_spacing": "py-20 md:py-32",
+    "grid_system": "grid grid-cols-1 md:grid-cols-12 gap-8",
+    "bento_grid": "Use Mode A (Tetris Grid) for features - mix of col-span-4, col-span-8, and row-span-2 items."
+  },
+  "components_and_sections": {
+    "navbar": {
+      "type": "Sticky Glassmorphism",
+      "style": "fixed top-0 left-0 right-0 z-50 bg-[#050505]/80 backdrop-blur-xl border-b border-white/5",
+      "elements": ["Logo (Bold Text)", "Nav Links (Hover: Text-Primary)", "Join The Grind (Button)"]
+    },
+    "hero": {
+      "type": "Cinematic Full Screen",
+      "content": "Big Bold Title 'FORGE YOUR LEGACY', Subtext 'Join the elite.', CTA 'JOIN THE GRIND'",
+      "background_style": "Video or High-Res Image with heavy dark overlay + Neon Accents",
+      "animation": "Fade-in up for text, Parallax for background"
+    },
+    "animated_equipment": {
+      "description": "Section showcasing gym equipment with motion",
+      "implementation": "Use framer-motion to animate SVG paths of dumbbells/barbells or slide-in high-quality equipment images."
+    },
+    "jacked_man_showcase": {
+      "type": "Split Feature",
+      "layout": "Image on Left (Full Height), Text on Right (Sticky)",
+      "content": "Focus on 'Raw Power' and 'Calisthenics Mastery'.",
+      "image_style": "Grayscale or High Contrast, Grainy texture."
+    },
+    "pricing": {
+      "style": "Tracing Beam Cards",
+      "details": "3 Tiers. Highlight 'PRO' tier with a glowing cyan border."
+    },
+    "testimonials": {
+      "style": "Marquee",
+      "speed": "Slow",
+      "content": "Review cards drifting horizontally."
+    },
+    "footer": {
+      "style": "Massive",
+      "content": "Big 'PHYZIQUE' text at bottom, social links, newsletter."
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": "https://images.unsplash.com/photo-1618601559005-8f3ab15bd9a6?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "jacked_man": "https://images.unsplash.com/photo-1754475118668-64ac3f3b2559?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "equipment_1": "https://images.unsplash.com/photo-1637870473618-8c9fa7d11f0a?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "trainer_1": "https://images.unsplash.com/photo-1613845205719-8c87760ab728?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "abstract_neon": "https://images.unsplash.com/photo-1649655889000-275b65602343?crop=entropy&cs=srgb&fm=jpg&q=85"
+    },
+    "icons": "Use 'lucide-react' for all UI icons (Dumbbell, User, Menu, X, ChevronRight, Star)."
+  },
+  "animations": {
+    "library": "framer-motion",
+    "scrolling": "Use 'lenis' for smooth scrolling.",
+    "micro_interactions": {
+      "buttons": "scale-105 on hover, glow effect",
+      "cards": "border-color transition to Primary on hover",
+      "text": "staggered fade-in for hero text"
+    }
+  },
+  "technical_instructions": {
+    "file_extension": "Use .js and .jsx for components as per project structure.",
+    "tailwind_config": "Ensure colors.primary and colors.background are updated in tailwind.config.js to match the palette.",
+    "accessibility": "Ensure all text on dark backgrounds has sufficient contrast. Use aria-labels for icon buttons.",
+    "testing": "Add data-testid to all interactive elements (buttons, links, inputs)."
+  },
+  "universal_guidelines": [
+    "Do not use gradients for text, keep it solid white or primary color for readability.",
+    "Avoid 'Inter' for headings. Use the specified 'Barlow Condensed'.",
+    "Use generous padding (py-24, py-32) between sections.",
+    "Every button must have a hover state.",
+    "Use 'sonner' for toast notifications if needed."
+  ]
+}
