@@ -1,4 +1,6 @@
 from fastapi import FastAPI, APIRouter
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -14,10 +16,16 @@ from datetime import datetime, timezone
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ.get('DB_NAME', 'phyzique_pro')]
+# Path to the React build output
+FRONTEND_BUILD = ROOT_DIR.parent / 'frontend' / 'build'
+
+# MongoDB connection (optional — landing page works without it)
+mongo_url = os.environ.get('MONGO_URL', '')
+client = None
+db = None
+if mongo_url:
+    client = AsyncIOMotorClient(mongo_url)
+    db = client[os.environ.get('DB_NAME', 'phyzique_pro')]
 
 # Create the main app without a prefix
 app = FastAPI()
@@ -77,6 +85,21 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Serve React frontend static files
+if FRONTEND_BUILD.exists():
+    # Serve static assets (JS, CSS, images)
+    app.mount("/static", StaticFiles(directory=str(FRONTEND_BUILD / "static")), name="static")
+
+    # Catch-all: serve index.html for any non-API route (React Router support)
+    @app.get("/{full_path:path}")
+    async def serve_react(full_path: str):
+        # If the requested file exists in build dir, serve it (favicon, manifest, etc.)
+        file_path = FRONTEND_BUILD / full_path
+        if full_path and file_path.exists() and file_path.is_file():
+            return FileResponse(str(file_path))
+        # Otherwise serve index.html for client-side routing
+        return FileResponse(str(FRONTEND_BUILD / "index.html"))
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -86,4 +109,5 @@ logger = logging.getLogger(__name__)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
-    client.close()
+    if client:
+        client.close()
